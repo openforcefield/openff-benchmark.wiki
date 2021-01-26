@@ -14,9 +14,7 @@ Welcome to the openff-benchmark wiki!
 
 **WARNING:** This WILL overwrite existing packages if you don't update the version string! That is NEVER wanted -- If you make a bad release, increment the version and make a new one. 
 
-**WARNING:** The workflow currently packages from the latest commit on `master`. That means that we don't know what's in the package unless it's built *immediately* after the version is updated. So proceed through these steps immediately once you begin the process. 
-
-1. Update [`devtools/conda-recipe/meta.yaml`](https://github.com/openforcefield/openff-benchmark/blob/master/devtools/conda-recipe/meta.yaml) for the new release, updating the `package -> version:` and `source -> git_tag:` fields 
+1. Update [`devtools/conda-recipe/meta.yaml`](https://github.com/openforcefield/openff-benchmark/blob/master/devtools/conda-recipe/meta.yaml) to point to the new release, by updating the `package -> version:` and `source -> git_tag:` fields 
 2. Run the ["Pure Python Package Build"](https://github.com/openforcefield/openff-benchmark/actions?query=workflow%3A%22Pure-Python+Package+Build%22) action.
     - If successful, this will automatically upload the conda package to the `omnia` anaconda repo, under the `benchmark` label. You can verify upload [here](https://anaconda.org/omnia/openff-benchmark/files)
 
@@ -35,10 +33,11 @@ Do the following steps, completing each step fully before moving on to the next.
 
 * Follow instructions on **Making a new tag or release**
 
-* Follow instructions under **Building a conda package** above, pointing to the new tag
+* Follow instructions under **Building a conda package** above
+* Ensure that the new package has been uploaded to the [openff-benchmark anaconda repo](https://anaconda.org/omnia/openff-benchmark/files)
 * Update the [production environments](https://github.com/openforcefield/openff-benchmark/tree/master/devtools/prod-envs) to pin to the new `openff-benchmark` version and include any other adjustments that are needed
 * Push the new production environments to anaconda.org using [this action](https://github.com/openforcefield/openff-benchmark/actions?query=workflow%3A%22Deployment+-+OpenFF+Benchmark+Prod+Environments%22)
 * Follow instructions under **Building Single File Installers**
-* Once the single-file installer is downloaded, navigate the the specific tag/release you're interested in (for example [here](https://github.com/openforcefield/openff-benchmark/releases/tag/2021.01.21.2)), click "Edit this release", and upload the new installer there.
+* Once the single-file installer is downloaded, navigate the the specific tag/release you just made (for example [here](https://github.com/openforcefield/openff-benchmark/releases/tag/2021.01.21.2)), click "Edit this release", and upload the new installer there.
 * Announce the release!
 
