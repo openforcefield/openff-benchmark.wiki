@@ -7,7 +7,7 @@ Welcome to the openff-benchmark wiki!
 
 * Pick the new version/tag name. Tags in this repo generally follow the pattern `YYYY.MM.DD.V`, or "year-month-day-version", where version should always be `0` unless multiple releases are made on the same day. 
 * Then EITHER: 
-    * Use the ["Draft a new Release" Page](https://github.com/openforcefield/openff-benchmark/releases) to cut the new release, only specifying the `Tag version` field (unless you know what you're doing, it should point at `master`), or
+    * Use the ["Draft a new Release" Page](https://github.com/openforcefield/openff-benchmark/releases) to cut the new release, only specifying the `Tag version` field (unless you know what you're doing, it should point at ~master~ `season-1`), or
     * Manually add a new tag to the git tree using the CLI
 
 ### Building a conda package
