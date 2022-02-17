@@ -59,10 +59,10 @@ bash Miniconda3-latest-Linux-x86_64.sh -b -p miniconda3
 . miniconda3/etc/profile.d/conda.sh 
 conda activate base
 
-conda install -y -c conda-forge anaconda-client mamba -n base
-conda env create openforcefield/openff-benchmark-optimization
-conda activate openff-benchmark-optimization
-conda remove --force openff-benchmark
+mamba install -y -c conda-forge anaconda-client mamba -n base
+mamba env create openforcefield/openff-benchmark-optimization
+mamba activate openff-benchmark-optimization
+mamba remove --force openff-benchmark
 git clone https://github.com/openforcefield/openff-benchmark.git
 cd openff-benchmark
 pip install -e .
