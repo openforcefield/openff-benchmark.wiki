@@ -65,5 +65,6 @@ mamba activate openff-benchmark-optimization
 mamba remove --force openff-benchmark
 git clone https://github.com/openforcefield/openff-benchmark.git
 cd openff-benchmark
+git checkout season-1
 pip install -e .
 ```
