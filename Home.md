@@ -41,3 +41,21 @@ Do the following steps, completing each step fully before moving on to the next.
 * Once the single-file installer is downloaded, navigate the the specific tag/release you just made (for example [here](https://github.com/openforcefield/openff-benchmark/releases/tag/2021.01.21.2)), click "Edit this release", and upload the new installer there.
 * Announce the release!
 
+## Making a dev install in docker
+
+```
+# (if starting from docker)
+docker pull continuumio/miniconda
+docker run -it continuumio/miniconda
+# Inside the docker container
+groupadd -r app
+useradd -r -g app -d /home/app -s /bin/bash -c "Docker image user" app
+mkdir /home/app
+chown app /home/app
+su app
+cd
+wget "https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh"
+bash Miniconda3-latest-Linux-x86_64.sh -b -p miniconda3
+. miniconda3/etc/profile.d/conda.sh 
+conda activate base
+```
