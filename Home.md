@@ -45,8 +45,12 @@ Do the following steps, completing each step fully before moving on to the next.
 
 ```
 # (if starting from docker)
-docker pull continuumio/miniconda
-docker run -it continuumio/miniconda
+#docker pull continuumio/miniconda
+#docker run -it continuumio/miniconda
+docker pull ubuntu:bionic
+docker run -it ubuntu:bionic
+
+apt install wget git nano
 # Inside the docker container
 groupadd -r app
 useradd -r -g app -d /home/app -s /bin/bash -c "Docker image user" app
@@ -59,11 +63,12 @@ bash Miniconda3-latest-Linux-x86_64.sh -b -p miniconda3
 . miniconda3/etc/profile.d/conda.sh 
 conda activate base
 
-mamba install -y -c conda-forge anaconda-client mamba -n base
-mamba env create openforcefield/openff-benchmark-optimization
+conda install -y -c conda-forge anaconda-client mamba -n base
+git clone https://github.com/openforcefield/openff-benchmark.git
+mamba env create -f openff-benchmark-optimization
+#mamba env create openforcefield/openff-benchmark-optimization
 mamba activate openff-benchmark-optimization
 mamba remove --force openff-benchmark
-git clone https://github.com/openforcefield/openff-benchmark.git
 cd openff-benchmark
 git checkout season-1
 pip install -e .
